@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stara immo</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+:root {
+    --primary-color:#2c3e50;
+    --accent-color:#e74c3c;
+    --text-light:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{line-height:1.6;color:#333;background:#f4f4f4;transition:direction 0.3s ease;}
+header{background:var(--primary-color);color:var(--text-light);padding:20px 0;position:fixed;width:100%;top:0;z-index:1000;}
+header .container{display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto;padding:0 20px;}
+.logo{font-size:24px;font-weight:700;}
+.lang-switcher{display:flex;gap:10px;}
+.lang-btn{background:none;border:1px solid #fff;color:#fff;padding:5px 10px;cursor:pointer;border-radius:4px;transition:0.3s;}
+.lang-btn.active{background:var(--accent-color);}
+.lang-btn:hover{background:#34495e;}
+.hero{background: linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url('image/1.jpg') no-repeat center center/cover;height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--text-light);padding-top:80px;}
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #ffffff; /* لون أبيض ناصع */
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8); /* ظل كحل باش تبان الكتابة */
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #ffffff;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+}
+.btn{background:var(--accent-color);color:#fff;padding:15px 30px;text-decoration:none;border-radius:5px;transition:0.3s;display:inline-block;font-weight:bold;}
+.btn:hover{background:#c0392b;}
+section{padding:80px 0;}
+.about, .why-choose, .reviews, .contact{background:#fff;}
+.services{background:#ecf0f1;}
+h2{text-align:center;margin-bottom:40px;font-size:36px;color:var(--primary-color);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;}
+.service-item{background:#fff;padding:20px;text-align:center;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.service-item i{font-size:48px;color:var(--accent-color);margin-bottom:15px;}
+.why-choose ul{list-style:none;text-align:center;padding:0;}
+.why-choose li{margin-bottom:10px;font-size:18px;}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.review{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.review p{font-style:italic;}
+.review cite{display:block;margin-top:10px;font-weight:bold;}
+.contact-form{max-width:600px;margin:0 auto;background:#fff;padding:40px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;padding:10px;margin-bottom:20px;border:1px solid #ddd;border-radius:4px;}
+.contact-form button{width:100%;padding:15px;background:var(--accent-color);color:#fff;border:none;border-radius:4px;cursor:pointer;transition:0.3s;}
+.contact-form button:hover{background:#c0392b;}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,0.3);z-index:1000;}
+.whatsapp-float:hover{background:#128c7e;}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;max-width:1200px;margin:0 auto;}
+.work-card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,0.1);transition:transform 0.3s;}
+.work-card:hover{transform:translateY(-10px);}
+.work-card img{width:100%;height:250px;object-fit:cover;display:block;}
+.work-info{padding:15px;text-align:center;font-weight:bold;color:var(--primary-color);}
+@media(max-width:768px){.hero h1{font-size:32px;}.hero p{font-size:16px;}.services-grid,.reviews-grid,.gallery-grid{grid-template-columns:1fr;}}
+/* شاشة البداية */
+#preloader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #2c3e50; display: flex; justify-content: center; 
+    align-items: center; z-index: 9999; transition: opacity 0.5s ease;
+}
+.loader-content h1 { color: white; font-size: 2.5rem; animation: fadeInOut 2s infinite; }
+@keyframes fadeInOut { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+/* 1. زر الواتساب كينقز ديما */
+.whatsapp-float {
+    animation: jump 2s infinite ease-in-out;
+}
+
+@keyframes jump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); } /* كينقز للفوق */
+}
+
+/* 2. التصاور كيتنفخوا ويفشوا بشوية (Pulse Effect) */
+.work-card img, .service-item i {
+    animation: pulse 3s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); } /* كيتزاد حجمهم شوية */
+    100% { transform: scale(1); }
+}
+
+/* 3. العناوين كتحرك من اليمين لليسر خفيف */
+h2 {
+    animation: moveSide 4s infinite alternate ease-in-out;
+}
+
+@keyframes moveSide {
+    from { transform: translateX(-5px); }
+    to { transform: translateX(5px); }
+}
+</style>
+</head>
+<script>
+function changeLang(lang) {
+    // كيبدل اتجاه الصفحة
+    document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    
+    // كيبدل النصوص اللي فيها data-ar/fr/en
+    const elements = document.querySelectorAll('[data-ar]');
+    elements.forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+    });
+
+    // كيبدل شكل الزر المختار (Active)
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if(btn.textContent.toLowerCase() === lang) btn.classList.add('active');
+    });
+}
+</script>
+<body>
+<div id="preloader">
+    <div class="loader-content">
+        <h1>Stara immo</h1>
+    </div>
+</div>
+<body>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<header>
+<div class="container">
+<div class="lang-switcher">
+    <button class="lang-btn active" onclick="changeLang('ar')">AR</button>
+    <button class="lang-btn" onclick="changeLang('fr')">FR</button>
+    <button class="lang-btn" onclick="changeLang('en')">EN</button>
+</div>
+</div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+<div class="hero-content">
+<h1 id="hero-title" data-ar="Stara immo" data-fr="Stara immo" data-en="Stara immo">Stara immo</h1>
+<p id="hero-desc" data-ar="خدمات إصلاح شاملة للمنازل والفيلات" data-fr="Services de réparation complètes pour maisons et villas" data-en="Comprehensive repair services for homes and villas">خدمات إصلاح شاملة للمنازل والفيلات</p>
+<a href="https://wa.me/212672744333" class="btn" target="_blank" data-ar="اطلب الخدمة الآن" data-fr="Demander un service maintenant" data-en="Request a Service">اطلب الخدمة الآن</a>
+</div>
+</section>
+
+<!-- About Us Section -->
+<section class="about" id="about">
+<div class="container">
+<h2 data-ar="من نحن" data-fr="À Propos de Nous" data-en="About Us">من نحن</h2>
+<p data-ar="Stara immo هي شركة رائدة في خدمات الصيانة والإصلاح بمراكش. نحن نقدم خدمات متكاملة وموثوقة لجميع المنازل والفيلات مع فريق محترف وخبرة عالية." data-fr="Stara immo Maintenance est une entreprise leader en services de maintenance et réparation à Marrakech. Nous offrons des services complets et fiables pour toutes les maisons et villas avec une équipe professionnelle et expérimentée." data-en="Stara immo Maintenance is a leading company in maintenance and repair services in Marrakech. We provide comprehensive and reliable services for all homes and villas with a professional and experienced team.">Marrakech Pro Maintenance هي شركة رائدة في خدمات الصيانة والإصلاح بمراكش. نحن نقدم خدمات متكاملة وموثوقة لجميع المنازل والفيلات مع فريق محترف وخبرة عالية.</p>
+</div>
+</section>
+
+<!-- Services Section -->
+<section class="services" id="services">
+<div class="container">
+<h2 data-ar="خدماتنا" data-fr="Nos Services" data-en="Our Services">خدماتنا</h2>
+<div class="services-grid">
+<div class="service-item">
+<i class="fas fa-tools"></i>
+<h3 data-ar="إصلاحات عامة" data-fr="Réparations Générales" data-en="General Repairs">إصلاحات عامة</h3>
+<p data-ar="خدمات إصلاح شاملة لجميع احتياجات منزلك." data-fr="Services de réparation complètes pour tous vos besoins domestiques." data-en="Comprehensive repair services for all your home needs.">خدمات إصلاح شاملة لجميع احتياجات منزلك.</p>
+</div>
+<div class="service-item">
+<i class="fas fa-bolt"></i>
+<h3 data-ar="تركيب كهربائي" data-fr="Installation Électrique" data-en="Electrical Installation">تركيب كهربائي</h3>
+<p data-ar="تركيبات وإصلاحات كهربائية آمنة وفعالة." data-fr="Installations et réparations électriques sûres et efficaces." data-en="Safe and efficient electrical installations and repairs.">تركيبات وإصلاحات كهربائية آمنة وفعالة.</p>
+</div>
+<div class="service-item">
+<i class="fas fa-tint"></i>
+<h3 data-ar="سباكة" data-fr="Plomberie" data-en="Plumbing">سباكة</h3>
+<p data-ar="خدمات سباكة خبيرة للتسربات والتركيبات وأكثر." data-fr="Services de plomberie experts pour fuites, installations, et plus." data-en="Expert plumbing services for leaks, installations, and more.">خدمات سباكة خبيرة للتسربات والتركيبات وأكثر.</p>
+</div>
+<div class="service-item">
+<i class="fas fa-paint-roller"></i>
+<h3 data-ar="دهان" data-fr="Peinture" data-en="Painting">دهان</h3>
+<p data-ar="خدمات دهان احترافية للداخل والخارج." data-fr="Services de peinture professionnels pour intérieurs et extérieurs." data-en="Professional painting services for interiors and exteriors.">خدمات دهان احترافية للداخل والخارج.</p>
+</div>
+<div class="service-item">
+<i class="fas fa-cube"></i>
+<h3 data-ar="جبس وجص" data-fr="Plâtre & Gypse" data-en="Gypsum & Plaster">جبس وجص</h3>
+<p data-ar="عمل جبس وجص عالي الجودة لمساحاتك." data-fr="Travail de haute qualité en gypse et plâtre pour vos espaces." data-en="High-quality gypsum and plaster work for your spaces.">عمل جبس وجص عالي الجودة لمساحاتك.</p>
+</div>
+<div class="service-item">
+<i class="fas fa-swimming-pool"></i>
+<h3 data-ar="صيانة المسابح" data-fr="Maintenance de Piscine" data-en="Pool Maintenance">صيانة المسابح</h3>
+<p data-ar="حافظ على مسبحك نظيفًا ووظيفيًا طوال العام." data-fr="Gardez votre piscine propre et fonctionnelle toute l'année." data-en="Keep your pool clean and functional year-round.">حافظ على مسبحك نظيفًا ووظيفيًا طوال العام.</p>
+</div>
+<div class="service-item">
+<i class="fas fa-broom"></i>
+<h3 data-ar="تنظيف عميق" data-fr="Nettoyage en Profondeur" data-en="Deep Cleaning">تنظيف عميق</h3>
+<p data-ar="خدمات تنظيف شاملة للمنازل والفيلات." data-fr="Services de nettoyage approfondi pour maisons et villas." data-en="Thorough cleaning services for homes and villas.">خدمات تنظيف شاملة للمنازل والفيلات.</p>
+</div>
+<div class="service-item">
+<i class="fas fa-hammer"></i>
+<h3 data-ar="تجديد وبناء صغير" data-fr="Rénovation & Petite Construction" data-en="Renovation & Small Construction">تجديد وبناء صغير</h3>
+<p data-ar="مشاريع تجديد وبناء صغيرة مصممة حسب احتياجاتك." data-fr="Projets de rénovation et de petite construction adaptés à vos besoins." data-en="Renovation and small construction projects tailored to your needs.">مشاريع تجديد وبناء صغيرة مصممة حسب احتياجاتك.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-choose" id="why-choose">
+<div class="container">
+<h2 data-ar="لماذا تختارنا؟" data-fr="Pourquoi Nous Choisir ?" data-en="Why Choose Us?">لماذا تختارنا؟</h2>
+<ul>
+<li data-ar="استجابة سريعة" data-fr="Réponse Rapide" data-en="Fast Response">استجابة سريعة</li>
+<li data-ar="عمال معتمدون" data-fr="Travailleurs Vérifiés" data-en="Verified Workers">عمال معتمدون</li>
+<li data-ar="دعم إنجليزي/فرنسي" data-fr="Support Anglais/Français" data-en="English/French Support">دعم إنجليزي/فرنسي</li>
+<li data-ar="توافر 7/7" data-fr="Disponibilité 7/7" data-en="7/7 Availability">توافر 7/7</li>
+</ul>
+</div>
+</section>
+
+<!-- Reviews -->
+<section class="reviews" id="reviews">
+<div class="container">
+<h2 data-ar="آراء العملاء" data-fr="Avis Clients" data-en="Customer Reviews">آراء العملاء</h2>
+<div class="reviews-grid">
+<div class="review">
+<p data-ar="خدمة ممتازة! أصلحوا مشاكلنا الكهربائية بسرعة واحترافية." data-fr="Excellent service ! Ils ont réparé nos problèmes électriques rapidement et professionnellement." data-en="Excellent service! They fixed our electrical issues quickly and professionally.">خدمة ممتازة! أصلحوا مشاكلنا الكهربائية بسرعة واحترافية.</p>
+<cite data-ar="- جون دي، مالك فيلا" data-fr="- John D., Propriétaire de Villa" data-en="- John D., Villa Owner">- جون دي، مالك فيلا</cite>
+</div>
+<div class="review">
+<p data-ar="أوصي بشدة بصيانة المسابح. مسبحنا لم يكن أفضل من ذلك!" data-fr="Je recommande vivement pour la maintenance de piscine. Notre piscine n'a jamais été aussi belle !" data-en="Highly recommend for pool maintenance. Our pool has never looked better!">أوصي بشدة بصيانة المسابح. مسبحنا لم يكن أفضل من ذلك!</p>
+<cite data-ar="- سارة إل، مهاجرة" data-fr="- Sarah L., Expatriée" data-en="- Sarah L., Expat">- سارة إل، مهاجرة</cite>
+</div>
+<div class="review">
+<p data-ar="فريق رائع للتجديدات. أكملوا مشروعنا في الوقت المحدد وضمن الميزانية." data-fr="Excellente équipe pour les rénovations. Projet terminé à temps et dans le budget." data-en="Great team for renovations. Completed our project on time and within budget.">فريق رائع للتجديدات. أكملوا مشروعنا في الوقت المحدد وضمن الميزانية.</p>
+<cite data-ar="- أحمد م." data-fr="- Ahmed M." data-en="- Ahmed M.">- أحمد م.</cite>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gallery -->
+<section class="work-section" id="gallery">
+<h2 class="section-title" data-ar="أعمالنا السابقة" data-fr="Nos Travaux Récents" data-en="Our Recent Work">أعمالنا السابقة</h2>
+<div class="gallery-grid">
+<div class="work-card"><img src="image/2.jpg"><div class="work-info">واجهة منزل حديثة</div></div>
+<div class="work-card"><img src="image/3.jpg"><div class="work-info">تصميم جبس وسقف مودرن</div></div>
+<div class="work-card"><img src="image/4.jpg"><div class="work-info">مطبخ حديث</div></div>
+<div class="work-card"><img src="image/5.jpg"><div class="work-info">كهرباء وسباكة</div></div>
+<div class="work-card"><img src="image/6.jpg"><div class="work-info">تصميم حمام</div></div>
+<div class="work-card"><img src="image/7.jpg"><div class="work-info">أعمال السباكة والجبس</div></div>
+<div class="work-card"><img src="image/8.jpg"><div class="work-info">ديكور داخلي سقف</div></div>
+<div class="work-card"><img src="image/9.jpg"><div class="work-info">حدائق ومساحات خضراء</div></div>
+</div>
+</section>
+
+<!-- Contact Form -->
+<section class="contact" id="contact">
+<div class="container">
+<h2 data-ar="اطلب الخدمة" data-fr="Demander un Service" data-en="Request a Service">اطلب الخدمة</h2>
+<form class="contact-form">
+<input type="text" name="name" placeholder="الاسم الكامل" required>
+<input type="text" name="phone" placeholder="رقم الهاتف" required>
+<select name="service" required>
+<option value="" disabled selected>اختر نوع الخدمة</option>
+<option value="General Repairs">إصلاحات عامة</option>
+<option value="Electrical Installation">تركيب كهربائي</option>
+<option value="Plumbing">سباكة</option>
+<option value="Painting">دهان</option>
+<option value="Gypsum & Plaster">جبس وجص</option>
+<option value="Pool Maintenance">صيانة المسابح</option>
+<option value="Deep Cleaning">تنظيف عميق</option>
+<option value="Renovation & Small Construction">تجديد وبناء صغير</option>
+</select>
+<textarea name="description" placeholder="وصف الخدمة المطلوبة" rows="4" required></textarea>
+<input type="text" name="location" placeholder="العنوان / المدينة" required>
+<button type="submit">إرسال الطلب</button>
+</form>
+</div>
+</section>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/212672744333" class="whatsapp
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    window.addEventListener('load', () => {
+        const loader = document.getElementById('preloader');
+        setTimeout(() => {
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+            // تشغيل تحركات السيت
+            AOS.init({ duration: 1000, once: true });
+        }, 2000); // غيبقى اسم السيت باين 2 ثواني
+    });
+</script>
+<script>
+
+/* ===== GLOBAL SMOOTH SCROLL ===== */
+document.documentElement.style.scrollBehavior = "smooth";
+
+/* ===== HERO TITLE ANIMATION ===== */
+const heroTitle = document.querySelector(".hero h1");
+if(heroTitle){
+heroTitle.style.animation = "floatTitle 3s ease-in-out infinite alternate";
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes floatTitle{
+from{transform:translateY(0);}
+to{transform:translateY(-15px);}
+}
+
+/* Fade In */
+.reveal{
+opacity:0;
+transform:translateY(60px);
+transition:all 0.9s cubic-bezier(.17,.67,.83,.67);
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Image Zoom */
+.work-card img{
+transition:transform 0.6s ease;
+}
+
+.work-card:hover img{
+transform:scale(1.15);
+}
+
+/* Service Glow */
+.service-item:hover{
+box-shadow:0 20px 40px rgba(231,76,60,0.3);
+}
+
+/* Contact Form Focus */
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus{
+outline:none;
+border:1px solid #e74c3c;
+box-shadow:0 0 10px rgba(231,76,60,0.4);
+}
+
+/* Button Pulse */
+.btn{
+animation:pulseBtn 2s infinite;
+}
+
+@keyframes pulseBtn{
+0%{box-shadow:0 0 0 0 rgba(231,76,60,0.6);}
+70%{box-shadow:0 0 0 15px rgba(231,76,60,0);}
+100%{box-shadow:0 0 0 0 rgba(231,76,60,0);}
+}
+
+/* WhatsApp Bounce */
+.whatsapp-float{
+animation:whatsappBounce 2s infinite;
+}
+
+@keyframes whatsappBounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+`;
+document.head.appendChild(style);
+
+
+/* ===== SCROLL REVEAL ===== */
+const reveals = document.querySelectorAll("section, .service-item, .review, .work-card");
+
+reveals.forEach(el => el.classList.add("reveal"));
+
+function revealOnScroll(){
+const windowHeight = window.innerHeight;
+reveals.forEach(el=>{
+const elementTop = el.getBoundingClientRect().top;
+if(elementTop < windowHeight - 100){
+el.classList.add("active");
+}
+});
+}
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+
+
+/* ===== PARALLAX EFFECT HERO ===== */
+window.addEventListener("scroll", function(){
+let scrollPosition = window.pageYOffset;
+const hero = document.querySelector(".hero");
+if(hero){
+hero.style.backgroundPositionY = scrollPosition * 0.5 + "px";
+}
+});
+
+
+/* ===== FORM SHAKE IF EMPTY ===== */
+const form = document.querySelector(".contact-form");
+
+if(form){
+form.addEventListener("submit",function(e){
+
+let inputs = form.querySelectorAll("input, textarea, select");
+let valid = true;
+
+inputs.forEach(input=>{
+if(!input.value){
+valid=false;
+input.style.animation="shake 0.4s";
+setTimeout(()=>{input.style.animation="";},400);
+}
+});
+
+if(!valid){
+e.preventDefault();
+}
+});
+}
+
+const shakeStyle = document.createElement("style");
+shakeStyle.innerHTML = `
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+100%{transform:translateX(0);}
+}
+`;
+document.head.appendChild(shakeStyle);
+
+</script>
+
+</body>
+</html>
